@@ -89,8 +89,8 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const wrap=n=>((n%total)+total)%total;
 const radius=()=>innerWidth<801?111:202;
 const pixelsPerCard=220;
-let position=0, target=0, index=-1, frame=0, lastTime=0;
-let drag=null, swiped=false;
+let position=0, target=0, index=-1, frame=0;
+let motion=null, drag=null, swiped=false;
 
 // Keep the angle continuous across the seam. Only the caption and focus use a whole card.
 function render(){
@@ -109,31 +109,46 @@ function render(){
  caption.textContent=String(index+1).padStart(2,'0')+' / '+total+' · '+(posters[index]<0?'All Works':labels[posters[index]].replace('\n',' '));
 }
 
-function finishMove(){
+function stopMotion(){
+ cancelAnimationFrame(frame);
  frame=0;
- position=target=wrap(target);
+ motion=null;
  deck.classList.remove('moving');
+}
+function finishMove(){
+ stopMotion();
+ position=target=wrap(target);
  render();
  if(discs.includes(document.activeElement))discs[index].focus({preventScroll:true});
 }
-function tick(now){
- const dt=Math.max(0,now-lastTime);
- lastTime=now;
- position+=(target-position)*(1-Math.exp(-dt/90));
- if(Math.abs(target-position)<.0005)return finishMove();
- frame=requestAnimationFrame(tick);
- render();
+function animate(){
+ deck.classList.add('moving');
+ if(!frame)frame=requestAnimationFrame(tick);
 }
-function moveTo(next){
- target=next;
- if(reducedMotion.matches){
-  cancelAnimationFrame(frame);
-  finishMove();
- }else if(!frame){
-  deck.classList.add('moving');
-  lastTime=performance.now();
-  frame=requestAnimationFrame(tick);
+function tick(now){
+ frame=0;
+ if(motion.kind==='wheel'){
+  const dt=Math.max(0,now-motion.last);
+  motion.last=now;
+  position=reducedMotion.matches?target:position+(target-position)*(1-Math.exp(-dt/90));
+  // Wait for both the input and the trailing movement before centering.
+  const remaining=Math.abs(target-position);
+  if(now>=motion.until&&remaining<.08&&(Math.round(position)===Math.round(target)||remaining<.005))
+   return moveTo(position,290,'snap');
+ }else{
+  const t=Math.max(0,now-motion.start)/motion.duration;
+  if(t>=1||reducedMotion.matches)return finishMove();
+  const progress=motion.kind==='snap'?t*t*(3-2*t):1-(1-t)**3;
+  position=motion.from+(target-motion.from)*progress;
  }
+ render();
+ animate();
+}
+function moveTo(next,duration=400,kind='step'){
+ target=Math.round(next);
+ if(reducedMotion.matches||Math.abs(target-position)<.0005)return finishMove();
+ motion={kind,from:position,start:performance.now(),duration};
+ animate();
 }
 
 deck.addEventListener('wheel',e=>{
@@ -149,13 +164,19 @@ deck.addEventListener('wheel',e=>{
   if(x<.06||x>.94||y<.32||y>.9)return;
  }
  e.preventDefault();
- // Opposite input brakes the previous glide immediately.
- const base=(target-position)*delta<0?position:target;
- moveTo(base+delta/pixelsPerCard);
+ // Accumulate only the current wheel gesture. A reversal or a new gesture brakes the glide.
+ const now=performance.now();
+ if(motion?.kind!=='wheel'){
+  motion={kind:'wheel',last:now};
+  target=position;
+ }else if((target-position)*delta<0)target=position;
+ motion.until=now+165;
+ target+=delta/pixelsPerCard;
+ animate();
 },{passive:false});
 
 function step(direction){
- moveTo(Math.round(target)+direction);
+ if(!drag)moveTo(Math.round(motion?.kind==='step'?target:position)+direction);
 }
 $('#prev').onclick=()=>step(-1);
 $('#next').onclick=()=>step(1);
@@ -167,14 +188,12 @@ deck.onkeydown=e=>{
 };
 
 deck.onpointerdown=e=>{
- if(!e.isPrimary||e.button!==0)return;
- cancelAnimationFrame(frame);
- frame=0;
- deck.classList.remove('moving');
+ if(drag||!e.isPrimary||e.button!==0)return;
+ stopMotion();
  target=position;
  swiped=false;
  const spacing=discs[0].offsetWidth*radius()/100*(2*Math.PI/total);
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,origin:position,spacing};
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,origin:position,spacing,time:e.timeStamp,velocity:0};
  (e.target.closest('.disc')||deck).setPointerCapture(e.pointerId);
 };
 deck.onpointermove=e=>{
@@ -183,13 +202,28 @@ deck.onpointermove=e=>{
  if(!swiped&&(Math.abs(dx)<5||Math.abs(dx)<Math.abs(e.clientY-drag.y)))return;
  swiped=true;
  deck.classList.add('moving');
- position=target=drag.origin-dx/drag.spacing;
+ const next=drag.origin-dx/drag.spacing;
+ const dt=Math.max(1,e.timeStamp-drag.time);
+ const speed=(next-position)/dt;
+ // Average recent speed in cards/ms, discarding momentum on reversal.
+ if(speed*drag.velocity<0)drag.velocity=0;
+ drag.velocity+=(speed-drag.velocity)*(1-Math.exp(-dt/35));
+ drag.time=e.timeStamp;
+ position=target=next;
  render();
 };
 deck.onpointerup=deck.onpointercancel=deck.onlostpointercapture=e=>{
  if(!drag||e.pointerId!==drag.id)return;
+ const pause=Math.max(0,e.timeStamp-drag.time);
+ const speed=drag.velocity*Math.max(0,1-pause/90);
  drag=null;
- if(swiped)finishMove();
+ if(!swiped&&Number.isInteger(position))return;
+ if(!swiped||e.type!=='pointerup'||reducedMotion.matches||Math.abs(speed)<.001)
+  return moveTo(position,290,'snap');
+ // Project the throw, then decelerate into that card in a single continuous curve.
+ const destination=Math.round(position+Math.max(-5,Math.min(5,speed*220)));
+ const duration=Math.max(290,Math.min(850,3*Math.abs((destination-position)/speed)));
+ moveTo(destination,duration,'coast');
 };
 discs.forEach((el,k)=>el.onclick=e=>{
  if(swiped&&e.detail!==0)return;
