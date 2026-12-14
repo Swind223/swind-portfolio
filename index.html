@@ -11,7 +11,7 @@ header{height:var(--nav);position:sticky;top:0;z-index:30;display:flex;align-ite
 .hero-foot{display:grid;grid-template-columns:36% 1fr auto auto;align-items:end;gap:2vw;padding:2vh var(--pad) 3vh;border-top:1px solid var(--line)}.ticket{width:min(22vw,39vh);border:1px solid #16161675;padding:.65vw;display:grid;gap:.5vw}.ticket>div{display:flex;justify-content:space-between}.symbols{height:min(6vw,11vh);border:1px solid var(--line);display:grid!important;grid-template-columns:repeat(3,1fr)}.symbols i{display:grid;place-items:center;position:relative}.symbols i+i{border-left:1px solid var(--line)}.symbols i:first-child{background:linear-gradient(45deg,transparent 49%,#171717 49% 51%,transparent 51%),linear-gradient(-45deg,transparent 49%,#171717 49% 51%,transparent 51%)}.symbols i:nth-child(2):before{content:'';background:currentColor;border-radius:50%;width:37%;aspect-ratio:1}.symbols i:last-child:before{content:'';width:30%;height:100%;border-inline:.19vw solid}.intro{font-size:clamp(16px,1.3vw,28px);font-weight:650;line-height:1.65}.foot-label{text-align:right}.scroll{padding-bottom:2px;border-bottom:1px solid}.scroll:hover{color:var(--red)}
 #archive{height:calc(100svh - var(--nav));min-height:620px;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-top:1px solid var(--line)}.scribble{font:italic 10vw/.8 Georgia,serif;color:#12121520;transform:rotate(-10deg);position:absolute;top:6%;left:7%;letter-spacing:-.09em}.archive-caption{position:absolute;top:9%;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between}.ellipse{width:96%;height:47%;transform:rotate(-16deg);position:absolute;left:5%;border:1px solid #1919192c;border-radius:50%;z-index:-1}.ellipse .mark{right:9%;top:17%;width:2vw}.archive-caption span:last-child{text-align:right}.fan{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.fan button{position:absolute;width:clamp(140px,min(16vw,28vh),330px);aspect-ratio:.74;background:#fcfaf6;padding:1%;border:1px solid #0001;box-shadow:0 12px 35px #17160d26;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transform:translateY(40%) scale(.6);transition:transform .7s cubic-bezier(.2,.85,.2,1),opacity .4s;pointer-events:none}.fan button span:first-child{display:flex;justify-content:space-between}.fan .art{width:100%;height:52%}.fan strong{font-size:clamp(19px,1.65vw,33px);line-height:1.1}.fan small{border-top:1px solid var(--line);padding-top:.25rem}.is-open .fan button{pointer-events:auto;opacity:1;transform:translate(calc(var(--n)*90%),calc(-31% + var(--lift))) rotate(calc(var(--n)*6deg))}.is-open .fan button:hover,.is-open .fan button:focus-visible{transform:translate(calc(var(--n)*90%),-53%) rotate(0deg) scale(1.06);z-index:3}.folder{position:absolute;width:clamp(230px,min(23vw,42vh),430px);aspect-ratio:1.35;bottom:10%;color:#fffdf2;filter:drop-shadow(0 10px 14px #2e1b132b);transition:transform .5s;z-index:4}.folder:hover{transform:translateY(-7px)}.folder:before{content:'';background:#b99972;position:absolute;inset:0;border-radius:12px;clip-path:polygon(0 0,31% 0,37% 7%,100% 7%,100% 100%,0 100%)}.folder:after{content:'';position:absolute;inset:8% 2%;background:repeating-linear-gradient(#fcfbf8 0 3px,#d9d5c8 3px 4px);border-radius:6px}.cover{position:absolute;inset:13% 0 0;z-index:1;border-radius:8px;background:linear-gradient(155deg,#dabb95,#b7956c 60%,#927858);box-shadow:inset 0 1px 2px #fffe;display:flex;align-items:flex-end;justify-content:space-between;line-height:1;padding:6%}.cover b{font-size:clamp(42px,min(5.7vw,10vh),106px);letter-spacing:-.09em}.cover small{padding:.35em;border:1px solid;text-align:right}.folder em{position:absolute;z-index:3;width:26%;aspect-ratio:1;bottom:42%;left:37%;font-style:normal;display:grid;place-items:center;border-radius:100%;background:var(--red);transition:transform .3s}.folder:hover em{transform:scale(1.1)}.archive-base{position:absolute;bottom:0;width:100%;border-top:1px solid var(--line);padding:1.5rem var(--pad);display:flex;justify-content:space-between}
 
-#worlds{overflow:hidden;position:relative;padding-top:12vh;text-align:center;background:radial-gradient(ellipse at 50% 65%,#242832,#0a0b0f 64%)}.world-title{font-size:min(12.6vw,200px);margin:0 auto 1.6rem}.deck{height:clamp(420px,47vw,780px);position:relative;isolation:isolate;touch-action:pan-y;cursor:grab;user-select:none}.deck:active{cursor:grabbing}.disc{position:absolute;width:clamp(180px,19vw,335px);top:52%;left:50%;aspect-ratio:.7;transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(var(--s)) rotateY(var(--ry));border-radius:6%;overflow:hidden;transition:transform .65s cubic-bezier(.17,.7,.2,1),filter .65s;z-index:var(--z);filter:brightness(var(--b));box-shadow:0 10px 36px #0006;border:1px solid #ffffff25;cursor:pointer}.disc .art{position:absolute;inset:0}.disc .poster-title{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#000c);padding:35% 7% 8%;text-align:left;white-space:pre-line;color:white;font-size:clamp(24px,2.7vw,48px);letter-spacing:-.055em}.disc .micro{position:absolute;top:5%;left:7%;color:white;mix-blend-mode:difference}.disc.all{background:var(--paper)}.disc.all .poster-title{color:#111;background:none}.disc[aria-current=true]:hover{filter:brightness(1.1)}.disc[aria-current=true]:after{content:'查看';position:absolute;inset:39% auto auto 36%;width:28%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--red);color:white;font:600 14px var(--display);opacity:0;transition:.25s}.disc[aria-current=true]:hover:after{opacity:1}.art{display:block;overflow:hidden;background:#ddd}.art svg{width:100%;height:100%;display:block}.controls{display:flex;align-items:center;justify-content:space-between;padding:1rem var(--pad);border-top:1px solid var(--line)}.controls button{padding:12px 0;min-width:90px}.controls button:last-child{text-align:right}.controls button:hover{color:coral}.strip{border-top:1px solid var(--line);overflow:hidden;display:flex;padding:1rem 0}.strip span{flex:none;display:block;animation:roll 27s linear infinite;white-space:nowrap;font-size:14px}.strip i{color:var(--red);padding:0 2rem}@keyframes roll{to{transform:translateX(-100%)}}
+#worlds{overflow:hidden;position:relative;padding-top:12vh;text-align:center;background:radial-gradient(ellipse at 50% 65%,#242832,#0a0b0f 64%)}.world-title{font-size:min(12.6vw,200px);margin:0 auto 1.6rem}.deck{height:clamp(420px,47vw,780px);position:relative;isolation:isolate;touch-action:pan-y;cursor:grab;user-select:none}.deck:active{cursor:grabbing}.disc{position:absolute;width:clamp(180px,19vw,335px);top:52%;left:50%;aspect-ratio:.7;transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(var(--s)) rotateY(var(--ry));border-radius:6%;overflow:hidden;z-index:var(--z);filter:brightness(var(--b));box-shadow:0 10px 36px #0006;border:1px solid #ffffff25;cursor:pointer}.disc .art{position:absolute;inset:0}.disc .poster-title{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#000c);padding:35% 7% 8%;text-align:left;white-space:pre-line;color:white;font-size:clamp(24px,2.7vw,48px);letter-spacing:-.055em}.disc .micro{position:absolute;top:5%;left:7%;color:white;mix-blend-mode:difference}.disc.all{background:var(--paper)}.disc.all .poster-title{color:#111;background:none}.deck:not(.moving) .disc[aria-current=true]:hover{filter:brightness(1.1)}.disc[aria-current=true]:after{content:'查看';position:absolute;inset:39% auto auto 36%;width:28%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--red);color:white;font:600 14px var(--display);opacity:0;transition:.25s}.deck:not(.moving) .disc[aria-current=true]:hover:after{opacity:1}.art{display:block;overflow:hidden;background:#ddd}.art svg{width:100%;height:100%;display:block}.controls{display:flex;align-items:center;justify-content:space-between;padding:1rem var(--pad);border-top:1px solid var(--line)}.controls button{padding:12px 0;min-width:90px}.controls button:last-child{text-align:right}.controls button:hover{color:coral}.strip{border-top:1px solid var(--line);overflow:hidden;display:flex;padding:1rem 0}.strip span{flex:none;display:block;animation:roll 27s linear infinite;white-space:nowrap;font-size:14px}.strip i{color:var(--red);padding:0 2rem}@keyframes roll{to{transform:translateX(-100%)}}
 #about{padding:13vh var(--pad) 10vh}.quote{padding:8vh 0 13vh 16%}.quote h2{font-size:6.6vw;line-height:1.12;font-weight:780;letter-spacing:-.065em}.quote em{font-family:serif;font-weight:400}.quote p{margin-top:6vh;max-width:38em;line-height:2}.skill{display:grid;grid-template-columns:8% 1fr auto;align-items:center;border-top:1px solid var(--line);padding:1.6rem 2vw;transition:.3s}.skill:last-child{border-bottom:1px solid var(--line)}.skill strong{display:block;font-size:clamp(24px,2.25vw,48px);line-height:1.1;letter-spacing:-.05em}.skill small{display:block;margin-top:.5rem}.skill:hover,.skill:focus-visible{color:white;background:var(--ink);padding-left:4vw}.skill>span:last-child{font-size:1.8rem}.form{text-align:center;padding:18vh 0 6vh;position:relative;overflow:hidden}.form h2{font-size:6vw;line-height:1;letter-spacing:-.07em;font-weight:1000}.form em,footer em{font:italic 1.18em/.9 Georgia,serif;color:var(--red);letter-spacing:-.065em}.form p{margin-top:1.4rem}.form:after{content:'✳';position:absolute;font-size:26vw;line-height:1;top:0;right:2%;opacity:.04;pointer-events:none}
 #works{padding:15vh var(--pad) 9vh}#works h2{font-size:6vw;line-height:1.16;letter-spacing:-.065em;text-align:center;margin-bottom:10vh}.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.project{display:flex;flex-direction:column;align-items:flex-start;border:1px solid transparent;border-radius:22px;padding:2.25vw;transition:.35s}.project:hover,.project:focus-visible{border-color:var(--line);background:#ffffff09;transform:translateY(-8px)}.project b{font-size:clamp(22px,2vw,38px);letter-spacing:-.045em;margin:.75rem 0 .5rem}.project>span:nth-child(3){color:#c1c2c6;line-height:1.7;min-height:3.4em}.project .art{aspect-ratio:1.68;width:100%;border-radius:15px;margin:1.3rem 0 1rem}.project .art svg{transition:transform .5s}.project:hover svg{transform:scale(1.06)}.project .micro,.project>span:last-child{color:var(--tint);font-weight:600}.project>span:last-child{font-size:14px}
 footer{padding:9vh var(--pad) 1.5rem;border-top:1px solid var(--line)}footer h2{font-size:8.1vw;margin:3.8rem 0 1.5rem}footer h2 em{-webkit-text-stroke:0}footer .info{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:3rem 0;margin:4rem 0 2rem}.info div{display:grid;gap:1rem;padding-left:2vw;border-left:1px solid var(--line)}.info div:first-child{border:0;padding:0}.info b,.info a{font-weight:bold;font-size:clamp(18px,2vw,32px)}.bottom{display:flex;align-items:center;justify-content:space-between}.bottom a{border:1px solid #fff6;padding:.6rem 1rem}
@@ -33,7 +33,7 @@ dialog{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height
 <div class="orbit" aria-hidden="true"><div class="orb"></div><svg viewBox="0 0 620 420"><g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"><ellipse cx="310" cy="210" rx="320" ry="87" transform="rotate(-15 310 210)"/><ellipse cx="310" cy="210" rx="280" ry="105" transform="rotate(-43 310 210)"/></g><g transform="translate(183 218) rotate(-15) skewX(-17) scale(1.15)"><path class="signature" d="M53 -17C91 -69 1 -30 8 -10C14 4 69 -2 48 17C13 46 -13 28 12 14C24 7 44 7 63 -12C40 35 68 29 86 -12C65 35 96 21 105 -9C110 -25 93 -10 106 -4L123 -13C95 31 122 18 140 -13L128 18Q155 -30 159 -9C139 30 171 11 181 -5C179 -32 148 18 173 14C190 9 212 -50 203 -45C192 -37 169 49 217 2M120 -28l3 -3M27 49Q112 22 227 24"/></g></svg></div><i class="mark"></i></div>
 <div class="hero-foot"><div class="ticket" aria-hidden="true"><div class="micro"><span>SWIND</span><span>FORM / 26</span></div><div class="symbols"><i></i><i></i><i></i></div><div class="micro">Design &amp; Interaction</div></div><p class="intro">欢迎浏览我的作品集。<br>从一个界面，到一段体验。</p><a href="#archive" class="micro scroll">Scroll to explore</a><div class="micro foot-label">Art direction<br>Digital design<br>Motion design</div></div></section>
 <section id="archive" class="grid" aria-label="作品目录"><div class="scribble" aria-hidden="true">Portfolio</div><div class="archive-caption micro"><span>✳ Table of contents<br>作品目录</span><span>04 Files / 2026<br>Swind</span></div><div class="ellipse"><i class="mark"></i></div><div class="fan" id="fan" inert></div><button class="folder" aria-controls="fan" aria-expanded="false" aria-label="展开作品文件夹"><span class="cover"><b>2026</b><small class="micro">Swind<br>Portfolio</small></span><em class="micro">OPEN</em></button><div class="archive-base micro"><span>Selected works</span><span>Digital / Visual / Web / Identity</span><span>Swind Studio Index</span></div></section>
-<section id="worlds" class="dark"><h2 class="heavy world-title">VISUAL<br><span class="outline">WORLDS</span></h2><p class="micro">Visual explorations / 视觉习作</p><div class="deck" aria-label="视觉作品轮播，可左右拖动" role="region" tabindex="0"></div><div class="controls micro"><button id="prev">上一张</button><span aria-live="polite" id="position"></span><button id="next">下一张</button></div><div class="strip micro" aria-hidden="true"></div></section>
+<section id="worlds" class="dark"><h2 class="heavy world-title">VISUAL<br><span class="outline">WORLDS</span></h2><p class="micro">Visual explorations / 视觉习作</p><div class="deck" aria-label="视觉作品轮播，可用滚轮、左右拖动或方向键浏览" role="region" tabindex="0"></div><div class="controls micro"><button id="prev">上一张</button><span aria-live="polite" id="position"></span><button id="next">下一张</button></div><div class="strip micro" aria-hidden="true"></div></section>
 <section id="about"><span class="micro">About / Approach</span><div class="quote"><h2>我不把 AI 当作<br><span class="outline">捷径</span>，而是把它<br>作为一支新的<em>画笔。</em></h2><p>先画草图，再用不同的光影、材质和构图试一遍。把想法摆在一起比较，留下最能说清主题的那一张。</p></div><div id="skills"></div><div class="form"><h2>Design gives them <em>form.</em></h2><p>给想法一个看得见的形状。</p></div></section>
 <section id="works" class="dark"><h2>了解我最近的项目和设计</h2><div class="projects"></div></section>
 </main>
@@ -84,13 +84,125 @@ folder.onclick=()=>openFolder(!archive.classList.contains('is-open'));
 const observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){openFolder(true);observer.disconnect()}},{threshold:.35});observer.observe(archive);
 const deck=$('.deck'),posters=[3,7,8,1,2,5,9,0,10,6,4,-1],labels=['ZHI XIAO\nTONG','GREEN\nTEA','OPEN\nEDITION','SWIND\nHEADWEAR','SOFT\nOBJECTS','SHOP\nSYSTEM','BLUE\nMATTER','CITY\nSERIES','PINK\nNOISE','NEW\nLEAF','EARTH\nFORMS'];
 deck.innerHTML=posters.map((id,k)=>'<button class="disc '+(id<0?'all':'')+'" aria-label="'+(id<0?'查看全部作品':labels[id].replace('\n',' '))+'">'+(id<0?'':art(id))+'<span class="micro">SWIND · '+(k+1).toString().padStart(2,'0')+'</span><span class="poster-title">'+(id<0?'ALL\nWORKS':labels[id])+'</span></button>').join('');
-const discs=$$('.disc');let index=0,startX=0,startY=0,swiped=false;
-function render(n){index=(n+discs.length)%discs.length;discs.forEach((card,k)=>{const a=2*Math.PI*(k-index)/discs.length,c=Math.cos(a),s=Math.sin(a),r=(1+c)/2;card.style.cssText='--x:'+s*(innerWidth<801?111:202)+'%;--y:'+(c*20-4)+'%;--s:'+(.56+.44*r)+';--ry:'+(-s*16)+'deg;--z:'+Math.round(100*r)+';--b:'+(.43+r*.57);card.setAttribute('aria-current',k===index);card.tabIndex=k===index?0:-1});$('#position').textContent=String(index+1).padStart(2,'0')+' / '+discs.length+' · '+(posters[index]<0?'All Works':labels[posters[index]].replace('\n',' '))}
-render(0);addEventListener('resize',()=>render(index));
-$('#prev').onclick=()=>render(index-1);$('#next').onclick=()=>render(index+1);deck.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();render(index+(e.key==='ArrowLeft'?-1:1));discs[index].focus({preventScroll:true})}};
-deck.onpointerdown=e=>{startX=e.clientX;startY=e.clientY;swiped=false;e.target.closest('button')?.setPointerCapture(e.pointerId)};
-deck.onpointerup=e=>{const dx=e.clientX-startX;if(Math.abs(dx)>25&&Math.abs(dx)>Math.abs(e.clientY-startY)){swiped=true;render(index+(dx<0?1:-1))}};
-discs.forEach((el,k)=>el.onclick=e=>{if(swiped&&e.detail!==0){swiped=false;return}if(k!==index)return render(k);let id=posters[k];if(id===-1)location.hash='works';else showCase([0,1,2,3,4,5,4,3,2,1,5][id])});
+const discs=$$('.disc'), total=discs.length, caption=$('#position');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const wrap=n=>((n%total)+total)%total;
+const radius=()=>innerWidth<801?111:202;
+const pixelsPerCard=220;
+let position=0, target=0, index=-1, frame=0, lastTime=0;
+let drag=null, swiped=false;
+
+// Keep the angle continuous across the seam. Only the caption and focus use a whole card.
+function render(){
+ const width=radius();
+ discs.forEach((card,k)=>{
+  const angle=2*Math.PI*(k-position)/total, c=Math.cos(angle), s=Math.sin(angle), depth=(1+c)/2;
+  card.style.cssText='--x:'+s*width+'%;--y:'+(c*20-4)+'%;--s:'+(.56+.44*depth)+';--ry:'+(-s*16)+'deg;--z:'+Math.round(1000*depth)+';--b:'+(.43+depth*.57);
+ });
+ const nearest=wrap(Math.round(position));
+ if(nearest===index)return;
+ index=nearest;
+ discs.forEach((card,k)=>{
+  card.setAttribute('aria-current',k===index);
+  card.tabIndex=k===index?0:-1;
+ });
+ caption.textContent=String(index+1).padStart(2,'0')+' / '+total+' · '+(posters[index]<0?'All Works':labels[posters[index]].replace('\n',' '));
+}
+
+function finishMove(){
+ frame=0;
+ position=target=wrap(target);
+ deck.classList.remove('moving');
+ render();
+ if(discs.includes(document.activeElement))discs[index].focus({preventScroll:true});
+}
+function tick(now){
+ const dt=Math.max(0,now-lastTime);
+ lastTime=now;
+ position+=(target-position)*(1-Math.exp(-dt/90));
+ if(Math.abs(target-position)<.0005)return finishMove();
+ frame=requestAnimationFrame(tick);
+ render();
+}
+function moveTo(next){
+ target=next;
+ if(reducedMotion.matches){
+  cancelAnimationFrame(frame);
+  finishMove();
+ }else if(!frame){
+  deck.classList.add('moving');
+  lastTime=performance.now();
+  frame=requestAnimationFrame(tick);
+ }
+}
+
+deck.addEventListener('wheel',e=>{
+ if(drag||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented||!e.cancelable)return;
+ const unit=e.deltaMode===1?16:e.deltaMode===2?deck.clientHeight:1;
+ const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY);
+ const delta=(horizontal?e.deltaX:e.deltaY)*unit;
+ if(!delta)return;
+ // Keep vertical page scrolling in the margins, but include gaps between rotating cards.
+ if(!horizontal&&!e.target.closest('.disc')){
+  const box=deck.getBoundingClientRect();
+  const x=(e.clientX-box.left)/box.width, y=(e.clientY-box.top)/box.height;
+  if(x<.06||x>.94||y<.32||y>.9)return;
+ }
+ e.preventDefault();
+ // Opposite input brakes the previous glide immediately.
+ const base=(target-position)*delta<0?position:target;
+ moveTo(base+delta/pixelsPerCard);
+},{passive:false});
+
+function step(direction){
+ moveTo(Math.round(target)+direction);
+}
+$('#prev').onclick=()=>step(-1);
+$('#next').onclick=()=>step(1);
+deck.onkeydown=e=>{
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+ e.preventDefault();
+ step(e.key==='ArrowLeft'?-1:1);
+ discs[wrap(Math.round(target))].focus({preventScroll:true});
+};
+
+deck.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ cancelAnimationFrame(frame);
+ frame=0;
+ deck.classList.remove('moving');
+ target=position;
+ swiped=false;
+ const spacing=discs[0].offsetWidth*radius()/100*(2*Math.PI/total);
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,origin:position,spacing};
+ (e.target.closest('.disc')||deck).setPointerCapture(e.pointerId);
+};
+deck.onpointermove=e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ const dx=e.clientX-drag.x;
+ if(!swiped&&(Math.abs(dx)<5||Math.abs(dx)<Math.abs(e.clientY-drag.y)))return;
+ swiped=true;
+ deck.classList.add('moving');
+ position=target=drag.origin-dx/drag.spacing;
+ render();
+};
+deck.onpointerup=deck.onpointercancel=deck.onlostpointercapture=e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ drag=null;
+ if(swiped)finishMove();
+};
+discs.forEach((el,k)=>el.onclick=e=>{
+ if(swiped&&e.detail!==0)return;
+ if(k!==index){
+  const offset=wrap(k-position+total/2)-total/2;
+  return moveTo(position+offset);
+ }
+ const id=posters[k];
+ if(id===-1)location.hash='works';
+ else showCase([0,1,2,3,4,5,4,3,2,1,5][id]);
+});
+render();
+addEventListener('resize',render);
 $('.strip').innerHTML=repeat(3,()=>'<span>'+['Art direction','AI image','Brand vision','Creative direction','Digital experience','Motion & film'].map(t=>t+'<i>✳</i>').join('')+'</span>');
 $('#skills').innerHTML=[['ART DIRECTION','品牌视觉 / 平面设计',3],['GENERATIVE IMAGE','图像实验 / 材质与光影',4],['MOTION & FILM','节奏 / 转场 / 视觉叙事',1],['DIGITAL EXPERIENCE','界面设计 / 交互体验',0]].map((arr,k)=>'<a class="skill" href="#project-'+arr[2]+'"><span class="micro">[ 0'+(k+1)+' ]</span><span><strong>'+arr[0]+'</strong><small>'+arr[1]+'</small></span><span>+</span></a>').join('');
 function linkTo(site){return '<a class="site-link" href="'+site.url+'" target="_blank" rel="noopener noreferrer">'+site.cta+' <span aria-hidden="true">↗</span></a>'}
